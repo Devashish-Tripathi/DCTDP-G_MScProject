@@ -8,12 +8,10 @@
 
 **Supervisor**: Dr. Huiping Chen (UoB)
 
-## Repository Structure (tentative):
+## Repository Structure (tentative)
 
 - `code/`: Project codes
 - `literature/`:  Quick-view of reviewed literature
 - `logs/` : Experiment logs
 - `results/`: Figures and results
 - `README.md`: You are reading it right now!
-
-

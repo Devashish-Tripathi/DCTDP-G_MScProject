@@ -1,3 +1,5 @@
+# README for other/
+
 This folder contains other items related to the project:
 
 - `git_commands.md`: Quick reference to git commands

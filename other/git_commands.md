@@ -1,4 +1,6 @@
-# General Workflow
+# Git commands quickview
+
+## General Workflow
 
 ~~~bash
 git status
@@ -13,19 +15,15 @@ git push
 
 ~~~
 
-
-
-
-# Check Changes
+## Check Changes
 
 `git status`: Use before commits to check what has changed
 
 `git diff`: Line by line difference
 
-`git remote -v`: Check to see if connected to right repo 
+`git remote -v`: Check to see if connected to right repo
 
-
-# Add stuff
+## Add stuff
 
 `git add .`: Set every change up for addition
 
@@ -35,7 +33,7 @@ git push
 
 `git push`: Upload to gitlab
 
-# Download (and restore) stuff
+## Download (and restore) stuff
 
 `git pull`: Download latest version
 
@@ -44,5 +42,3 @@ git push
 `git restore --staged fname.ext`: removes fname from staging without deleting edits
 
 `git restore --source=<commit_id> fname.ext`: restore fname to specific commit version
-
-
