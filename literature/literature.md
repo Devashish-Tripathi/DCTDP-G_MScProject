@@ -1,1 +1,0 @@
-This folder contains literature related to the project. Currently empty.

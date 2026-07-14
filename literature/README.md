@@ -1,0 +1,4 @@
+This folder contains literature related material related to the project:
+
+- `papers.csv`: Contains quick reference to all the literature referred to so far for this project
+- `README.md`: You are reading it right now!
