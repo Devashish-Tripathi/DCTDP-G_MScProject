@@ -1,6 +1,5 @@
 2. Look through GScholar
 3. Look through Connected Papers
-4. Add references in the literature section
 5. Replicate Code 
 6. Prepare Presentation for Thursday
 7. Read the 2026 Paper
