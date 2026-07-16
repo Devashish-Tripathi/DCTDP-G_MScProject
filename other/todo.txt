@@ -1,5 +1,4 @@
-2. Look through GScholar
-3. Look through Connected Papers
 5. Replicate Code 
 6. Prepare Presentation for Thursday
-7. Read the 2026 Paper
+7. Look for FR + Central DP/Gaussian etc works
+9. Read 2026 LDP Paper and 2023 DP-SGD paper
