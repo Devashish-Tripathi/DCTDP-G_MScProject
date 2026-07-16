@@ -152,5 +152,28 @@
   abstract = 	 {Differentially private (DP) machine learning techniques are notorious for their degradation of model utility (e.g., they degrade classification accuracy). A recent line of work has demonstrated that leveraging <em>public data</em> can improve the trade-off between privacy and utility when training models with DP guaranteed. In this work, we further explore the potential of using public data in DP models, showing that utility gains can in fact be significantly higher than what shown in prior works. Specifically, we introduce DOPE-SGD, a modified DP-SGD algorithm that leverages public data during its training. DOPE-SGD uses public data in two complementary ways: (1) it uses advance augmentation techniques that leverages public data to generate synthetic data that is effectively embedded in multiple steps of the training pipeline; (2) it uses a modified gradient clipping mechanism (which is a standard technique in DP training) to change the <em>origin</em> of gradient vectors using the information inferred from available public and synthetic data, therefore boosting utility. We also introduce a technique to ensemble intermediate DP models by leveraging the post processing property of differential privacy to further improve the accuracy of the predictions. Our experimental results demonstrate the effectiveness of our approach in improving the state-of-the-art in DP machine learning across multiple datasets, network architectures, and application domains. For instance, assuming access to $2,000$ public images, and for a privacy budget of $\varepsilon=2,\delta=10^{-5}$, our technique achieves an accuracy of $75.1%$ on CIFAR10, significantly higher than $68.1%$ achieved by the state of the art.}
 }
 #16
-
+@ARTICLE{PEEP,
+  title     = "Privacy-preserving face attribute classification via
+               differential privacy",
+  author    = "Zhang, Xiaoting and Wang, Tao and Ji, Junhao and Zhang, Yushu
+               and Lan, Rushi",
+  journal   = "Neurocomputing",
+  publisher = "Elsevier BV",
+  volume    =  626,
+  number    =  129556,
+  pages     = "129556",
+  month     =  apr,
+  year      =  2025,
+  language  = "en"
+}
 #17
+@misc{DPSGD_Classification,
+      title={Unlocking High-Accuracy Differentially Private Image Classification through Scale}, 
+      author={Soham De and Leonard Berrada and Jamie Hayes and Samuel L. Smith and Borja Balle},
+      year={2022},
+      eprint={2204.13650},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2204.13650}, 
+}
+#18

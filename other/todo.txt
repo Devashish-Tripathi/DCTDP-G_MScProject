@@ -1,4 +1,3 @@
 5. Replicate Code 
-6. Prepare Presentation for Thursday
 7. Look for FR + Central DP/Gaussian etc works
-9. Read 2026 LDP Paper and 2023 DP-SGD paper
+9. Finish paper on fairness DP in FR
