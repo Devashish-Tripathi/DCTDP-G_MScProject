@@ -4,9 +4,17 @@
 
 **Student** : Devashish Tripathi
 
-**Roll Number**: 3102563 (UoB)/ DA25C006(IITM)
+**Roll Number**:
 
-**Supervisor**: Dr. Huiping Chen (UoB)
+    3102563 (UoB)
+
+    DA25C006(IITM)
+
+**Supervisor**:
+
+    Dr. Huiping Chen (UoB)
+
+    Dr. Krishna Pillutla (IITM)
 
 ## Repository Structure (tentative)
 
