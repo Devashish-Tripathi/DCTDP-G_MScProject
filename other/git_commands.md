@@ -42,3 +42,13 @@ git push
 `git restore --staged fname.ext`: removes fname from staging without deleting edits
 
 `git restore --source=<commit_id> fname.ext`: restore fname to specific commit version
+
+## Branches
+
+`git switch -c bname`: create and switch to branch bname
+
+`git switch bname`: switch to branch bname
+
+`git restore --staged fname.ext`: removes fname from staging without deleting edits
+
+`git branch`: get all the local branches
