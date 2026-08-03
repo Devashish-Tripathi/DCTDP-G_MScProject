@@ -1,12 +1,12 @@
 Yet to Begin:
-	10. Read Paper: Fair_FRDP
-	11. Read Paper: DP-SAT
 	12. Begin Experiments on Baseline (FP22)
+	13. Presentation for July 30
 
 In Progress:
 	7. Look for FR + Central DP/Gaussian etc works
-	8. Finish paper on fairness DP in FR
-
+	8. Complete DP Blog
+	10. Read Paper: Fair_FRDP
+	11. Read Paper: DP-SAT
 
 Completed:
 	1. Integrate GitLab
@@ -15,4 +15,4 @@ Completed:
 	4. Make references.bib
 	5. Do a sanity run of the baseline FP22
 	6. Prepare Presentation for July 17
-	9. Look through DP basics
+	8. Look through DP basics
