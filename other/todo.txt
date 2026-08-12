@@ -1,12 +1,10 @@
 Yet to Begin:
-	12. Begin Experiments on Baseline (FP22)
-	13. Presentation for July 30
+	14. Modify baseline Code 
+	15. Finish literature review (by august 20th)
 
 In Progress:
-	7. Look for FR + Central DP/Gaussian etc works
-	8. Complete DP Blog
-	10. Read Paper: Fair_FRDP
-	11. Read Paper: DP-SAT
+	7. Literature Review
+	12. Experiments on Baseline (FP22): Metrics Eval
 
 Completed:
 	1. Integrate GitLab
@@ -16,3 +14,8 @@ Completed:
 	5. Do a sanity run of the baseline FP22
 	6. Prepare Presentation for July 17
 	8. Look through DP basics
+	9. Complete DP Blog
+	10. Read Paper: Fair_FRDP
+	11. Read Paper: DP-SAT
+	12. Presentation for July 30
+	13. Completed CS860 course
