@@ -305,17 +305,28 @@ class BaseTask(object):
     def backward_and_update(self, loss, opts, scaler):
         for opt in opts:
             opt.zero_grad()
+        
+        # added: all trainable params
+        all_params = list(self.backbone.parameters())
+        if hasattr(self, 'heads') and self.heads:
+            for head in self.heads.values():
+                all_params.extend(list(head.parameters()))
+        if hasattr(self, 'noise_model') and self.noise_model is not None:
+            all_params.extend(list(self.noise_model.parameters()))
+        
         if self.amp:
             scaler.scale(loss).backward()
             for opt in opts:
                 scaler.unscale_(opt)
-            torch.nn.utils.clip_grad_norm_(self.backbone.parameters(), max_norm= 5.0)
+            # torch.nn.utils.clip_grad_norm_(self.backbone.parameters(), max_norm= 5.0)
+            torch.nn.utils.clip_grad_norm_(all_params, max_norm= 1.0)
             for opt in opts:
                 scaler.step(opt)
             scaler.update()
         else:
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(self.backbone.parameters(), max_norm= 5.0)
+            # torch.nn.utils.clip_grad_norm_(self.backbone.parameters(), max_norm= 5.0)
+            torch.nn.utils.clip_grad_norm_(all_params, max_norm= 1.0)
             for opt in opts:
                 opt.step()
 

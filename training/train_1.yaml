@@ -1,0 +1,100 @@
+PRETRAIN: true # if using a pretrained backbone, use this to freeze its weights
+SEED: 1337 # random seed for reproduce results
+DATA_ROOT: '/rds/projects/c/chenhp-dpface/Datasets/BUPT-CBFace-50/' # to fill, the parent root where your train/val/test data are stored
+INDEX_ROOT: '/rds/projects/c/chenhp-dpface/Datasets/BUPT-CBFace-50/'  #to fill
+DATASETS:  # the dataset index name
+    - name: BUPT-CBFace-50 # BUPT-CBFace-50 #TFR-vggface2_shuf
+      batch_size: 256
+      weight: 1.0
+      # scale: 64
+      scale: 32 # 64
+      # margin: 0.4
+      margin: 0.2 # 0.2
+  
+# BACKBONE_RESUME: ""
+HEAD_RESUME: ""
+META_RESUME: ""
+BACKBONE_RESUME: "/rds/projects/c/chenhp-dpface/Training_Updates/BalFace_Check/ckpt/Backbone_Epoch_24_checkpoint.pth"
+
+# BACKBONE_NAME: 'EfficientNetB0'
+INPUT_SIZE: [112, 112] # support: [112, 112] and [224, 224]
+BACKBONE_NAME: 'IR_50' # Must be a model of the IR series
+EMBEDDING_SIZE: 512 # feature dimension
+
+MODEL_ROOT: '/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/CB_DCTDP_G2_e=1.0/ckpt' # the root to buffer your checkpoints
+LOG_ROOT: '/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/CB_DCTDP_G2_e=1.0/tensorboard' # the root to log your train/val status
+
+DIST_FC: true
+HEAD_NAME: "ArcFace" # support:  ['ArcFace', 'CurricularFace', 'CosFace']
+LOSS_NAME: 'DistCrossEntropy' # support: ['DistCrossEntropy', 'Softmax']
+
+RGB_MEAN: [0.5, 0.5, 0.5] # for normalize inputs to [-1, 1]
+RGB_STD: [0.5, 0.5, 0.5]
+
+# base paper
+# WARMUP_STEP: -1
+# LRS: [0.1, 0.01, 0.001, 0.0001] # initial LR
+# LRS_NOISE: [0.1, 0.01, 0.001, 0.0001]
+# STAGES: [10, 18, 22] # epoch stages to decay learning rate
+
+# USE THIS ONE
+# LRS: [0.05, 0.005, 0.0005, 0.00005] # initial LR
+# # cbface with sens and laplacian
+# LRS_NOISE: [0.01, 0.001, 0.0001, 0.00001] 
+# # cbface without sens and laplacian
+# # LRS_NOISE: [0.05, 0.005, 0.0005, 0.00005] 
+
+# WARMUP_STEP: 1000
+# # WARMUP_STEP: -1 # resume case
+# STAGES: [10, 18, 22] # epoch stages to decay learning rate
+
+# # FOR RESUMING
+# LRS: [0.005, 0.0005, 0.00005, 0.000005] # initial LR
+# LRS_NOISE: [0.001, 0.0001, 0.00001, 0.000001]
+# WARMUP_STEP: 0 #1000
+# STAGES: [10, 18, 22] # epoch stages to decay learning rate
+
+# # bupt with sens gaussian, eps = 0.5, 4.0, 2.0
+LRS: [0.02, 0.002, 0.0002, 0.00002] # initial LR lowered from 0.05
+LRS_NOISE: [0.002, 0.0002, 0.00002, 0.000002] # noise opt LR lowered from 0.01
+WARMUP_STEP: 2000
+STAGES: [10, 18, 22] # epoch stages to decay learning rate
+
+# finetuning 1
+# LRS: [0.005, 0.001, 0.0005, 0.0001]
+# LRS_NOISE: [0.01, 0.001, 0.0001, 0.00001]
+# WARMUP_STEP: 500
+# STAGES: [8, 14, 20]
+
+# finetuning 2
+# STAGES: [12, 18, 22]
+# LRS: [0.005, 0.002, 0.0005, 0.0002]
+# LRS_NOISE: [0.01, 0.003, 0.001, 0.0002]
+# WARMUP_STEP: 500
+
+# finetuning 3
+# STAGES: [12, 18, 22]
+# LRS: [0.02, 0.005, 0.002, 0.0005]
+# LRS_NOISE: [0.01, 0.003, 0.001, 0.0002]
+# WARMUP_STEP: 500
+
+
+
+START_EPOCH: 0 # start epoch
+# START_EPOCH: 8 # start epoch
+NUM_EPOCH: 24 # total epoch number
+SAVE_EPOCHS: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+
+WEIGHT_DECAY: 0.0005 # do not apply to batch_norm parameters
+MOMENTUM: 0.9
+
+WORLD_SIZE: 1
+RANK: 0
+LOCAL_RANK: 0
+DIST_BACKEND: 'nccl'
+DIST_URL: 'env://'
+
+NUM_WORKERS: 6
+
+# AMP: True # fp16 for backbone
+AMP: False # fp16 for backbone

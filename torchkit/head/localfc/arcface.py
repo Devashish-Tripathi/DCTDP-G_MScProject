@@ -44,7 +44,10 @@ class ArcFace(nn.Module):
         cos_theta, origin_cos = calc_logits(embeddings, self.kernel)
         target_logit = cos_theta[torch.arange(0, embeddings.size(0)), labels].view(-1, 1)
 
-        sin_theta = torch.sqrt(1.0 - torch.pow(target_logit, 2))
+        # added: clipping
+        target_logit = torch.clamp(target_logit, -1.0 + 1e-7 , 1.0 - 1e-7)
+        # modified: threshold
+        sin_theta = torch.sqrt(1.0 - torch.pow(target_logit, 2)+ 1e-7)
         cos_theta_m = target_logit * self.cos_m - sin_theta * self.sin_m  # cos(target+margin)
         if self.easy_margin:
             final_target_logit = torch.where(target_logit > 0, cos_theta_m, target_logit)
