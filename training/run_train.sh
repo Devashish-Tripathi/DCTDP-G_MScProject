@@ -8,7 +8,7 @@ export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
 
 # make different train.yaml for each run
 YAML_NAME="train.yaml"
-EPSILON=0.5
+EPSILON=4.0
 DELTA=1e-6
 
 # TOGGLES
@@ -39,7 +39,7 @@ if [ "$USE_GAUSSIAN" = true ]; then
     EXTRA_ARGS+=(--noise_type G --delta $DELTA)
 fi
 
-LOG_DIR="/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=0.5/logs"
+LOG_DIR="/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=4.0/logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="${LOG_DIR}/training$(date +%Y%m%d_%H%M%S).log"
 

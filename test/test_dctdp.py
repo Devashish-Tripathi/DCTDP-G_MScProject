@@ -16,6 +16,11 @@ if CURRENT_DIR not in sys.path:
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
+# TEMP: suppress irrelevant outputs for cleanliness 
+original_stdout = sys.stdout
+devnull = open(os.devnull, "w")
+sys.stdout = devnull
+
 import torch
 import numpy as np
 import torch.nn as nn
@@ -30,7 +35,7 @@ class DCTDPModel(nn.Module):
         super(DCTDPModel, self).__init__()
         self.backbone = backbone
         self.noise_model = noise_model
-        self.no_dct = False
+        self.no_dct = no_dct
     
     def forward(self, x):
         # x is [B, 3, 112, 112]
@@ -82,12 +87,6 @@ def main():
     # load val data
     images, issame_list = get_val_pair_from_bin(args.data_root, args.bin_name)
     # run the validation
-    if args.verbose:
-        print(len(issame_list), "Image Pairs loaded")
-        # print(len(images))
-        # print(issame_list)
-        # print(images)
-    # return
     
     # load model
     if not os.path.exists(args.ckpt_path):
@@ -100,17 +99,17 @@ def main():
         raise RuntimeError("Checkpoint Path does NOT exist!")
     epochs = [int(f.split('_Epoch_')[-1].split('.')[0].replace('_checkpoint', '')) for f in files]
     epoch = max(epochs) if args.epoch == -1 else args.epoch
-    if args.verbose:
-        # print(files)
-        # print(epochs)
-        print(epoch)
     bbone_path = os.path.join(args.ckpt_path, f"Backbone_Epoch_{epoch}_checkpoint.pth")
     noise_path = os.path.join(args.ckpt_path, f"Noise_Epoch_{epoch}_checkpoint.pth")
 
     if not os.path.exists(bbone_path):
         raise RuntimeError("Backbone Weights Not Found!")
 
-    backbone = get_model('IR_50')(input_size, input_channel= 189)
+    if args.no_dct:
+        backbone = get_model('IR_50')(input_size, input_channel= 3)
+    else:
+        backbone = get_model('IR_50')(input_size, input_channel= 189)
+
     # backbone.load_state_dict(torch.load(bbone_path, map_location="cpu", weights_only= True))
     backbone.load_state_dict(torch.load(bbone_path, map_location="cpu"))
     backbone.eval()
@@ -142,6 +141,12 @@ def main():
     model.eval()
 
     acc, thresh = perform_val_bin(512, int(args.batch_size), model, np.asarray(images), issame_list, tta= False)
+    
+    # get output back on
+    sys.stdout = original_stdout
+    devnull.close()
+
+
     print(f"Model Name: {args.model_name} | Data Name: {args.data_name} | Accuracy: {acc * 100:.2f}% | Best Cosine Threshold: {thresh:.4f}")
 
 if __name__ == '__main__':

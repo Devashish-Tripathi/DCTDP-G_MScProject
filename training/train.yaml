@@ -8,18 +8,20 @@ DATASETS:  # the dataset index name
       scale: 64 # 32
       margin: 0.4 # 0.2
   
-BACKBONE_RESUME: ""
-HEAD_RESUME: ""
+# BACKBONE_RESUME: ""
+# HEAD_RESUME: ""
 META_RESUME: ""
-# BACKBONE_RESUME: "/rds/projects/c/chenhp-dpface/Training_Updates/BalFace_Check/ckpt/Backbone_Epoch_24_checkpoint.pth"
+BACKBONE_RESUME: "/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=4.0/ckpt/Backbone_Epoch_24_checkpoint.pth"
+HEAD_RESUME: "/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=4.0/ckpt/HEAD_Epoch_24"
+# META_RESUME: "/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=4.0/ckpt/META_Epoch_10_checkpoint.pth"
 
 # BACKBONE_NAME: 'EfficientNetB0'
 INPUT_SIZE: [112, 112] # support: [112, 112] and [224, 224]
 BACKBONE_NAME: 'IR_50' # Must be a model of the IR series
 EMBEDDING_SIZE: 512 # feature dimension
 
-MODEL_ROOT: '/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=0.5/ckpt' # the root to buffer your checkpoints
-LOG_ROOT: '/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=0.5/tensorboard' # the root to log your train/val status
+MODEL_ROOT: '/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=4.0/ckpt' # the root to buffer your checkpoints
+LOG_ROOT: '/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_DCTDP_G_e=4.0/tensorboard' # the root to log your train/val status
 
 DIST_FC: true
 HEAD_NAME: "ArcFace" # support:  ['ArcFace', 'CurricularFace', 'CosFace']
@@ -52,10 +54,12 @@ RGB_STD: [0.5, 0.5, 0.5]
 # STAGES: [10, 18, 22] # epoch stages to decay learning rate
 
 # # bupt with sens gaussian, eps = 0.5, 4.0, 2.0
-LRS: [0.02, 0.002, 0.0002, 0.00002] # initial LR lowered from 0.05
-LRS_NOISE: [0.002, 0.0002, 0.00002, 0.000002] # noise opt LR lowered from 0.01
-WARMUP_STEP: 2000
-STAGES: [10, 18, 22] # epoch stages to decay learning rate
+# LRS: [0.02, 0.002, 0.0002, 0.00002] # initial LR lowered from 0.05
+# LRS_NOISE: [0.002, 0.0002, 0.00002, 0.000002] # noise opt LR lowered from 0.01
+# # WARMUP_STEP: 2000
+# WARMUP_STEP: -1
+# # STAGES: [10, 18, 22] # epoch stages to decay learning rate
+# STAGES: [14, 18, 22] # epoch stages to decay learning rate
 
 # finetuning 1
 # LRS: [0.005, 0.001, 0.0005, 0.0001]
@@ -75,12 +79,19 @@ STAGES: [10, 18, 22] # epoch stages to decay learning rate
 # LRS_NOISE: [0.01, 0.003, 0.001, 0.0002]
 # WARMUP_STEP: 500
 
+# resume
+LRS: [0.01, 0.002, 0.0005, 0.0001]
+LRS_NOISE: [0.001, 0.0002, 0.00005, 0.00001]
+WARMUP_STEP: 200
+STAGES: [30, 33, 35]
 
 
-START_EPOCH: 0 # start epoch
-# START_EPOCH: 8 # start epoch
-NUM_EPOCH: 24 # total epoch number
-SAVE_EPOCHS: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+
+# START_EPOCH: 0 # start epoch
+START_EPOCH: 24 # start epoch
+# NUM_EPOCH: 24 # total epoch number
+NUM_EPOCH: 36 # total epoch number
+SAVE_EPOCHS: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36]
 
 WEIGHT_DECAY: 0.0005 # do not apply to batch_norm parameters
 MOMENTUM: 0.9
