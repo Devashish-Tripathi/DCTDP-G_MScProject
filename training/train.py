@@ -1,16 +1,16 @@
-# Modifications Copyright (C) 2026 Devashish Tripathi
+# Modifications by Devashish Tripathi (2026)
 # Originally licensed under Apache 2.0 by Tencent.
 
 import os
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["OPENBLAS_NUM_THREADS"] = "1"
-os.environ["MKL_NUM_THREADS"] = "1"
-os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
-os.environ["NUMEXPR_NUM_THREADS"] = "1"
+# os.environ["OMP_NUM_THREADS"] = "1"
+# os.environ["OPENBLAS_NUM_THREADS"] = "1"
+# os.environ["MKL_NUM_THREADS"] = "1"
+# os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+# os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
 
 import cv2
-cv2.setNumThreads(0)
+# cv2.setNumThreads(0)
 
 import sys
 

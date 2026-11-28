@@ -1,12 +1,9 @@
-DATASET="BF"
-MAIN_MODEL="DCTDP_G"
+DATASET="DATA_NAME"
+MAIN_MODEL="MODEL_NAME"
 for EPSILON in 0.5 1.0 2.0 4.0; do
-    # for BIN_NAME in "lfw.bin" "calfw.bin" "cplfw.bin" "agedb_30.bin" "bfw_all.bin" "bfw_males.bin" "bfw_females.bin" "bfw_asian.bin" "bfw_indian.bin" "bfw_white.bin" "bfw_black.bin" "bfw_asian_males.bin" "bfw_indian_males.bin" "bfw_white_males.bin" "bfw_black_males.bin" "bfw_asian_females.bin" "bfw_indian_females.bin" "bfw_white_females.bin" "bfw_black_females.bin"; do
-    for BIN_NAME in "bfw_all.bin" "bfw_males.bin" "bfw_females.bin" "bfw_asian.bin" "bfw_indian.bin" "bfw_white.bin" "bfw_black.bin" "bfw_asian_males.bin" "bfw_indian_males.bin" "bfw_white_males.bin" "bfw_black_males.bin" "bfw_asian_females.bin" "bfw_indian_females.bin" "bfw_white_females.bin" "bfw_black_females.bin"; do
-        CKPT_PATH="/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/${DATASET}_${MAIN_MODEL}_e=${EPSILON}/ckpt"
-        # CKPT_PATH="/rds/projects/c/chenhp-dpface/Training_Updates/Experiments/BalFace_${MAIN_MODEL}_e=${EPSILON}/ckpt"
-        # CKPT_PATH="/rds/projects/c/chenhp-dpface/Training_Updates/${MAIN_MODEL}/ckpt"
-        DATA_ROOT="/rds/projects/c/chenhp-dpface/Datasets/bins/"
+    for BIN_NAME in "bin1.bin" "bin2.bin"; do
+        CKPT_PATH="<MODEL_ROOT>/ckpt"
+        DATA_ROOT="<BIN_ROOT>"
         BIN_NAME="${BIN_NAME}"
         MODEL_NAME="${DATASET}_${MAIN_MODEL}_${EPSILON}"
         DATA_NAME="${BIN_NAME}"
@@ -16,12 +13,12 @@ for EPSILON in 0.5 1.0 2.0 4.0; do
         EPOCH=-1
         DELTA=1e-6
         # TOGGLES
-        USE_NO_NOISE=false # keep false to mimic baseline code. true means no noise is added
-        USE_NO_LOCS=true # keep false to mimic baseline code. true means no location is used
-        USE_NO_DCT=false # keep false to mimic baseline code. true means no dct is used
-        USE_SENSITIVITY=true # keep false to mimic baseline code. true means sensitivity is used
-        USE_GAUSSIAN=false # keep false to mimic baseline code. true means use Gaussian mechanism
-        SENS_PTH="/rds/projects/c/chenhp-dpface/Datasets/BUPT-CBFace-50/sensitivity.pt"
+        USE_NO_NOISE=false # true means no noise is added
+        USE_NO_LOCS=true #  true means no location is used
+        USE_NO_DCT=false # true means no dct is used
+        USE_SENSITIVITY=true # true means sensitivity is used
+        USE_GAUSSIAN=true # true means use Gaussian mechanism
+        SENS_PTH="<PATH_TO_SENS>/sensitivity.pt"
         VERBOSE=false
 
         if [ "$VERBOSE" = true ]; then

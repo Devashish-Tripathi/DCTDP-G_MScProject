@@ -1,3 +1,7 @@
+# Author: Devashish Tripathi
+# Based on codes originally licensed under Apache 2.0 by Tencent.
+
+
 import os
 import numpy as np
 from numpy import linalg as line

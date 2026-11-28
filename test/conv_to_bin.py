@@ -1,4 +1,7 @@
-# Used ai for this file
+"""Convert test datasets to bins for evaluation
+Author: Devashish Tripathi (2026)
+Assisted by GPT-4
+"""
 
 import os
 import pickle
@@ -72,6 +75,6 @@ def generate_pairs_and_bin(folder_root, output_bin_path, seed=1337):
 
 if __name__ == '__main__':
     # Adjust paths as needed for your folder structure
-    val_folder = "/home/devashish_tripathi/projects/sanity_data/data_bdct/val"
-    out_bin = "/home/devashish_tripathi/projects/sanity_data/data_bdct/val_dummy.bin"
+    val_folder = "<DATA_FOLDER>/val"
+    out_bin = "<DATA_FOLDER>/val_dummy.bin"
     generate_pairs_and_bin(val_folder, out_bin)

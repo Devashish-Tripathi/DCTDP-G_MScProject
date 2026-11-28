@@ -1,3 +1,8 @@
+"""
+Python code to get dataset sensitivity as outlined in the dissertation
+Devashish Tripathi
+"""
+
 import os
 import argparse
 import torch
