@@ -2,18 +2,23 @@ import logging
 from bisect import bisect
 from .base_hook import Hook
 
-
+# added option to scale lr
 def set_optimizer_lr(optimizer, lr):
     if isinstance(optimizer, dict):
         backbone_opt, head_opts = optimizer['backbone'], optimizer['heads']
         for param_group in backbone_opt.param_groups:
-            param_group['lr'] = lr
+            scale = param_group.get('lr_scale', 1.0)
+            param_group['lr'] = lr * scale
+
+            # print(f"DEBUG: Backbone LR scaled to {param_group['lr']} (Base: {lr}, Scale: {scale})")
         for _, head_opt in head_opts.items():
             for param_group in head_opt.param_groups:
-                param_group['lr'] = lr
+                scale = param_group.get('lr_scale', 1.0)
+                param_group['lr'] = lr * scale
     else:
         for param_group in optimizer.param_groups:
-            param_group['lr'] = lr
+            scale = param_group.get('lr_scale', 1.0)
+            param_group['lr'] = lr * scale
 
 
 def warm_up_lr(step, warmup_step, init_lr, optimizer):

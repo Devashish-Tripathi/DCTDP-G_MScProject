@@ -2,6 +2,16 @@
 # Originally licensed under Apache 2.0 by Tencent.
 
 import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+
+
+import cv2
+cv2.setNumThreads(0)
+
 import sys
 
 
@@ -59,7 +69,11 @@ class TrainTask(BaseTask):
         """
         backbone_name = self.cfg['BACKBONE_NAME']
         backbone_model = get_model(backbone_name)
-        self.backbone = backbone_model(self.input_size, input_channel=189)
+        # ADDED
+        if self.no_dct:
+            self.backbone = backbone_model(self.input_size, input_channel=3)
+        else:
+            self.backbone = backbone_model(self.input_size, input_channel=189)
         self.backbone.cuda()
         logging.info("{} Backbone Generated".format(backbone_name))
 
@@ -85,7 +99,7 @@ class TrainTask(BaseTask):
             head = head.cuda()
             self.heads[name] = head
 
-    def loop_step(self, epoch, nonoise):
+    def loop_step(self, epoch, nonoise, no_dct):
         """
         load_data
             |
@@ -106,6 +120,7 @@ class TrainTask(BaseTask):
         am_top1s = [AverageMeter() for _ in batch_sizes]
         am_top5s = [AverageMeter() for _ in batch_sizes]
         t = Timer()
+        torch.cuda.empty_cache() # added
         for step, samples in enumerate(self.train_loader):
             # call hook function before_train_iter
             self.call_hook("before_train_iter", step, epoch)
@@ -114,10 +129,16 @@ class TrainTask(BaseTask):
             inputs = samples[0].cuda(non_blocking=True)
             labels = samples[1].cuda(non_blocking=True)
 
-            inputs = images_to_batch(inputs)
+            # ADDED
+            if not no_dct:
+                with torch.no_grad():
+                    inputs = images_to_batch(inputs)
+            
             inputs = inputs.detach()
             if not nonoise:
-                inputs = noise_model(inputs)
+                # ADDED
+                with torch.cuda.amp.autocast(enabled= False):
+                    inputs = noise_model(inputs)
 
             all_features, all_labels = self.backbone_forward(backbone, inputs, labels, batch_sizes)
             losses = []
@@ -157,6 +178,12 @@ class TrainTask(BaseTask):
 
             # compute loss
             total_loss = sum(losses)
+
+            # added: Early Exit if loss is NaN or inf
+            if torch.isnan(total_loss) or torch.isinf(total_loss):
+                logging.error(f"CRITICAL: NaN or Inf loss detected at Epoch {epoch}, Batch {step}! Aborting run.")
+                sys.exit(1)
+                
             # compute gradient and do SGD
             if nonoise:
                 total_opts = [backbone_opt] + head_opts
@@ -180,7 +207,7 @@ class TrainTask(BaseTask):
         optimizer = optim.Adam(list(noise_model.module.parameters()), lr=self.cfg['LRS_NOISE'][0])
         return optimizer
 
-    def prepare(self, nolocs, usesens, senspth, epstrain):
+    def prepare(self, nolocs, usesens, senspth, epstrain, noise_type, delta, no_dct):
         """ common prepare task for training
         """
         self.make_inputs()
@@ -190,7 +217,12 @@ class TrainTask(BaseTask):
         self.register_hooks()
         self.pfc = self.cfg['HEAD_NAME'] == 'PartialFC'
         # changed
-        self.noise_model = NoisyActivation(sensitivity=usesens, sens_pth= senspth, donot_use_loc= nolocs, budget_mean= epstrain).cuda()
+        self.noise_model = NoisyActivation(sensitivity=usesens, 
+                                           sens_pth= senspth, 
+                                           donot_use_loc= nolocs, 
+                                           budget_mean= epstrain,
+                                           noise_type= noise_type,
+                                           delta= delta).cuda()
 
     # added
     def save_ckpt(self, epoch):
@@ -217,16 +249,33 @@ class TrainTask(BaseTask):
             |
         loop_step
         """
-        nonoise, nolocs, usesens, senspth, epstrain = params
-        self.prepare(nolocs, usesens, senspth, epstrain)
+        nonoise, nolocs, usesens, senspth, epstrain, noise_type, delta, no_dct = params
+        self.no_dct = no_dct
+        self.prepare(nolocs, usesens, senspth, epstrain, noise_type, delta, no_dct)
         self.call_hook("before_run")
         self.backbone = DistributedDataParallel(self.backbone, device_ids=[self.local_rank])
-        self.noise_model = DistributedDataParallel(self.noise_model, device_ids=[self.local_rank], find_unused_parameters=True)
+        if nonoise:
+            self.noise_model = DistributedDataParallel(self.noise_model, device_ids=[self.local_rank], find_unused_parameters=True)
+        else:
+            self.noise_model = DistributedDataParallel(self.noise_model, device_ids=[self.local_rank])
         self.noise_opt = self.get_noise_opt(self.noise_model)
+        
+        # added: load noise model if it exists
+        if not nonoise and self.start_epoch > 0:
+            noise_ckpt = os.path.join(self.cfg['MODEL_ROOT'], f"Noise_Epoch_{self.start_epoch}_checkpoint.pth")
+            if os.path.exists(noise_ckpt):
+                logging.info(f"Loading Noise Model from {noise_ckpt}")
+                state = torch.load(noise_ckpt, map_location=f'cuda:{self.local_rank}')
+                self.noise_model.module.load_state_dict(state)
+            else:
+                logging.warning(f"No Noise model found at {noise_ckpt}. using fresh model")
+        
+        
+        
         for epoch in range(self.start_epoch, self.epoch_num):
             self.call_hook("before_train_epoch", epoch)
             adjust_lr(epoch, self.cfg['LRS_NOISE'], self.cfg['STAGES'], self.noise_opt)
-            self.loop_step(epoch, nonoise)
+            self.loop_step(epoch, nonoise, no_dct)
             self.call_hook("after_train_epoch", epoch)
         self.call_hook("after_run")
 
@@ -241,12 +290,16 @@ def main():
     parser.add_argument('--eps_train', type= float, default= 4.0, help='training epsilon value')
     parser.add_argument('--no_locs', action='store_true', help='toggle off locs in NoisyActivation. Don\'t use this if you want as close as baseline')
     parser.add_argument('--use_sensitivity', action='store_true', help='Disable to follow the baseline (sensitivity=1)')
+    parser.add_argument('--no_dct', action='store_true', help='No DCT will be applied')
     parser.add_argument('--sens_pth', type=str, default=None, help='Path to dataset sensitivity tensor. Make using make_sense.py script!')
+    parser.add_argument('--noise_type', type= str, default= 'L', help='Laplacian (L) or Gaussian (G) noise')
+    parser.add_argument('--delta', type=float, default=1E-5, help='Delta for Gaussian Mechanism.')
 
     args, unknown = parser.parse_known_args()
 
     # added
-    params = [args.no_noise, args.no_locs, args.use_sensitivity, args.sens_pth, args.eps_train]
+    params = [args.no_noise, args.no_locs, args.use_sensitivity, 
+              args.sens_pth, args.eps_train, args.noise_type, args.delta, args.no_dct]
 
     # modified
     task = TrainTask(os.path.join(task_dir, args.yaml_name))
