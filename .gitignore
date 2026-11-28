@@ -1,16 +1,12 @@
-# Virtual environment
-.venv/
-venv/
-
-# VS Code
+*/__pycache__
+*.pyc
+*.log
+logs/
 .vscode/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Python Cache
-__pycache__/
-*.py[cod]
-
-# Excel Cache
-literature/~$papers.xlsx
+.idea/
+*.swp
+rpf.yaml
+*.bak
+build/
+*/test/conv_to_bin.py
+*/test/sanity.py

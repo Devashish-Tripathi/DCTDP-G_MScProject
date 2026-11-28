@@ -1,0 +1,50 @@
+SEED: 1337 # random seed for reproduce results
+DATA_ROOT: '<DATA_ROOT>' # to fill, the parent root where your train/val/test data are stored
+INDEX_ROOT: '<INDEX_ROOT>'  #to fill, where the txt file with tab separated labels is stored
+DATASETS:  # the dataset index name
+    - name: BUPT-BalancedFace # BUPT-CBFace-50 
+      batch_size: 256
+      weight: 1.0
+      scale: 64 # 32
+      margin: 0.4 # 0.2
+  
+BACKBONE_RESUME: ""
+HEAD_RESUME: ""
+META_RESUME: ""
+
+INPUT_SIZE: [112, 112] 
+BACKBONE_NAME: 'IR_50' 
+EMBEDDING_SIZE: 512 
+
+MODEL_ROOT: '<MODEL_ROOT>/ckpt' # the root to buffer your checkpoints
+LOG_ROOT: '<MODEL_ROOT>/tensorboard' # the root to log your train/val status
+
+DIST_FC: true
+HEAD_NAME: "ArcFace" # support:  ['ArcFace', 'CurricularFace', 'CosFace']
+LOSS_NAME: 'DistCrossEntropy' # support: ['DistCrossEntropy', 'Softmax']
+
+RGB_MEAN: [0.5, 0.5, 0.5] # for normalize inputs to [-1, 1]
+RGB_STD: [0.5, 0.5, 0.5]
+
+LRS: [0.05, 0.005, 0.0005, 0.00005] # initial LR
+LRS_NOISE: [0.01, 0.001, 0.0001, 0.00001] 
+WARMUP_STEP: 1000
+STAGES: [10, 18, 22] # epoch stages to decay learning rate
+
+START_EPOCH: 0 # start epoch
+NUM_EPOCH: 24 # total epoch number
+SAVE_EPOCHS: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+
+WEIGHT_DECAY: 0.0005 # do not apply to batch_norm parameters
+MOMENTUM: 0.9
+
+WORLD_SIZE: 1
+RANK: 0
+LOCAL_RANK: 0
+DIST_BACKEND: 'nccl'
+DIST_URL: 'env://'
+
+NUM_WORKERS: 7
+
+AMP: True # fp16 for backbone
+# AMP: False # fp16 for backbone
