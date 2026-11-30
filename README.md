@@ -13,6 +13,10 @@ This repository provides:
 
 Experimentations were conducted on the University of Birmingham's BlueBEAR HPC service. Please see [http://www.birmingham.ac.uk/bear](http://www.birmingham.ac.uk/bear) for more details.
 
+This codebase is primarily based on GitHub and can be found at the url: [https://github.com/Devashish-Tripathi/DCTDP-G_MScProject/tree/master/test](https://github.com/Devashish-Tripathi/DCTDP-G_MScProject/tree/master/test)
+
+As per requirements, updates were also carried forward to the project GitLab repo, which can be found a the url: [https://git.cs.bham.ac.uk/projects-2025-26/dxt563](https://git.cs.bham.ac.uk/projects-2025-26/dxt563)
+
 ## License and Attribution
 This repository is a modified fork of [Tencent/TFace](https://github.com/Tencent/TFace), originally released under the Apache 2.0 License. 
 
