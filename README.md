@@ -20,11 +20,6 @@ As per requirements, updates were also carried forward to the project GitLab rep
 ## License and Attribution
 This repository is a modified fork of [Tencent/TFace](https://github.com/Tencent/TFace), originally released under the Apache 2.0 License. 
 
-Modifications made for this project:
-- Pruned unused tasks, backbones, and detection modules.
-- Isolated and adapted the DCTDP pipeline for standalone execution.
-- Updated data-loading integrations (dareblopy-dx).
-
 See `LICENSE.txt` for the original license text and third-party notices.
 
 
