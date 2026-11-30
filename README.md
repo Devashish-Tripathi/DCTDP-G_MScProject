@@ -1,8 +1,8 @@
 <!-- <img src="recognition/doc/logo.png" title="Logo" width="600" /> -->
 
-# Differentially Private Frequency-Based Face Recognition (DCTDP-G)
+# Evaluating the Gaussian Mechanism and Demographic Bias in Differentially Private Frequency-based Face Recognition
 
-Implementation for the MSc thesis **"Differentially Private Frequency-Based Privacy-Preserving Face Recognition"** (University of Birmingham & IIT Madras, 2026), built upon the [Tencent/TFace](https://github.com/Tencent/TFace) framework and based on the work: `Privacy-Preserving Face Recognition with Learnable Privacy Budgets in Frequency Domain` [[paper](https://arxiv.org/abs/2207.07316)]
+Implementation for the MSc dissertation **"Evaluating the Gaussian Mechanism and Demographic Bias in Differentially Private Frequency-based Face Recognition"** (University of Birmingham & IIT Madras, 2026), built upon the [Tencent/TFace](https://github.com/Tencent/TFace) framework and based on the work: `Privacy-Preserving Face Recognition with Learnable Privacy Budgets in Frequency Domain` [[paper](https://arxiv.org/abs/2207.07316)]
 
 This repository provides:
 1. **DCTDP-G (Gaussian Mechanism):** Extends frequency-domain differential privacy to Gaussian mechanism.
